@@ -35,9 +35,9 @@ Can machine learning trained on a single airport station's own history forecast 
 We trained four models (**Ridge**, **Random forest**, **XGB** and an **MLP**) on 20 years of ASOS observations (2003–2022) at 24 airport stations across **Kansas, Nebraska, Iowa and Arkansas**, using 51 physics-guided predictors. We tested them on 2019–2022 against persistence, climatology and the 3 km **HRRR** model.
 
 <p align="center">
-  <img src="assets/model_comparison.gif" alt="Animation comparing persistence, Ridge, Random forest, MLP and XGB forecast errors at 24 stations" width="100%">
+  <img src="assets/forecast_showdown.gif" alt="Animated bar chart: forecast errors of persistence, Ridge, RF, MLP and XGB, then persistence, HRRR, XGB and the XGB plus HRRR blend" width="100%">
 </p>
-<p align="center"><sub>Each model in turn: the map colours every station by its temperature error, and the bars compare errors for temperature, wind speed and wind direction. XGB is highlighted in gold.</sub></p>
+<p align="center"><sub>Forecast error for every model, XGB in gold. The second scene compares against HRRR at matched times: averaging XGB with HRRR (Blend) gives the lowest error.</sub></p>
 
 ## Highlights
 
@@ -77,6 +77,14 @@ We trained four models (**Ridge**, **Random forest**, **XGB** and an **MLP**) on
 
 <p align="center"><img src="Figures/Figure14.png" alt="Station forecasts relative to HRRR and the gain of the XGB and HRRR mean" width="100%"></p>
 <p align="center"><sub><b>Figure 14.</b> HRRR alone beats station ML, but averaging XGB and HRRR reduces temperature and wind speed error below HRRR at nearly every station and valid time.</sub></p>
+
+<p align="center"><img src="assets/blend_vs_hrrr.gif" alt="Animated maps: stations beating HRRR rise from 2 to 24 for temperature and from 5 to 24 for wind speed when XGB is blended with HRRR" width="100%"></p>
+<p align="center"><sub>Station by station: XGB alone beats HRRR at 2 of 24 stations for temperature and 5 for wind speed. The XGB + HRRR blend beats HRRR at all 24 for both.</sub></p>
+
+## Forecast replay
+
+<p align="center"><img src="assets/hrrr_forecast_replay.gif" alt="Animated map of HRRR 3-hour forecasts of temperature and wind at 24 stations on 16 December 2021" width="100%"></p>
+<p align="center"><sub>HRRR 3-hour forecasts, the benchmark model, at the 24 stations through 16 December 2021 as a cold front sweeps the region. Disc colour is forecast temperature; arrows are forecast wind.</sub></p>
 
 ## More figures
 
