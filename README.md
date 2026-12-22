@@ -6,7 +6,7 @@
 <p align="center"><em>A 20-Year Multi-Model Comparison Across 24 U.S. Interior Stations</em></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/paper-under%20review-FFCD00?labelColor=000000" alt="Paper: under review">
+  <a href="https://doi.org/10.1186/s12302-026-01621-3"><img src="https://img.shields.io/badge/paper-Environmental%20Sciences%20Europe-FFCD00?labelColor=000000" alt="Paper: Environmental Sciences Europe"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-FFCD00?labelColor=000000" alt="License: MIT"></a>
   <img src="https://img.shields.io/badge/forecast-3%20h%20ahead-FFCD00?labelColor=000000" alt="3-hour forecasts">
   <img src="https://img.shields.io/badge/stations-24-FFCD00?labelColor=000000" alt="24 stations">
@@ -18,21 +18,23 @@
 </p>
 
 <p align="center"><sub>
-<sup>1</sup> Informatics, Department of Computer Science, The University of Iowa, Iowa City, IA, USA ·
-<sup>2</sup> IIHR—Hydroscience and Engineering, Department of Civil &amp; Environmental Engineering, The University of Iowa, Iowa City, IA, USA ·
-<sup>3</sup> Department of Geography and the Environment, The University of Texas at Austin, Austin, TX, USA ·
-<sup>4</sup> Department of Geography, College of Humanities and Social Sciences, King Saud University, Riyadh, Saudi Arabia ·
+<sup>1</sup> Informatics, Department of Computer Science, The University of Iowa, Iowa City, IA 52242, USA ·
+<sup>2</sup> School of Earth, Environment and Sustainability, The University of Iowa, Iowa City, IA 52242, USA ·
+<sup>3</sup> Department of Geography and the Environment, The University of Texas at Austin, Austin, TX 78712, USA ·
+<sup>4</sup> Department of Geography, College of Humanities and Social Sciences, King Saud University, 11451 Riyadh, Saudi Arabia ·
 <sup>5</sup> Department of Geographic Information Science, Oda Bultum University, Chiro, Ethiopia ·
 <sup>*</sup> Corresponding authors
 </sub></p>
 
 ---
 
+<p align="center"><strong>Published in <em>Environmental Sciences Europe</em></strong> (Article in Press) · <a href="https://doi.org/10.1186/s12302-026-01621-3">https://doi.org/10.1186/s12302-026-01621-3</a></p>
+
 ## Overview
 
 Can machine learning trained on a single airport station's own history forecast temperature and wind **3 hours ahead** better than simple baselines, and can it add value next to an operational weather model?
 
-We trained four models (**Ridge**, **Random forest**, **XGB** and an **MLP**) on 20 years of ASOS observations (2003–2022) at 24 airport stations across **Kansas, Nebraska, Iowa and Arkansas**, using 51 physics-guided predictors. We tested them on 2019–2022 against persistence, climatology and the 3 km **HRRR** model.
+We trained four models (**Ridge**, **Random forest**, **gradient-boosted trees (XGB)** and an **MLP**) on ASOS observations from 24 airport stations across **Kansas, Nebraska, Iowa and Arkansas**, using 51 physically grounded predictors (PhyGFE). The 20-year record spans 2003–2022: models were trained on **2003–2018** and tested on **2019–2022** against persistence, climatology and the 3 km **HRRR** model.
 
 <p align="center">
   <img src="assets/forecast_showdown.gif" alt="Animated bar chart: forecast errors of persistence, Ridge, RF, MLP and XGB, then persistence, HRRR, XGB and the XGB plus HRRR blend" width="100%">
@@ -51,7 +53,7 @@ We trained four models (**Ridge**, **Random forest**, **XGB** and an **MLP**) on
 - All gains over persistence are statistically significant (Diebold–Mariano tests with Holm correction).
 - Models trained on the other 23 stations still work at an unseen station. Temperature error rises by a median of only **5.5 %**.
 - Errors nearly **double in convective storm windows**, and strong winds are **underpredicted by 2.07 m/s**.
-- HRRR beats station ML at the 1,952 matched times, but a simple **50/50 blend of XGB and HRRR beats HRRR** for temperature and wind speed at nearly every station.
+- HRRR beats station ML at the 1,952 matched times, but a simple **50/50 blend of XGB and HRRR beats HRRR**: the temperature gain is significant at all 24 stations and the wind-speed gain at 23 of 24 (Diebold–Mariano, Holm-corrected).
 
 ## Study area
 
@@ -76,7 +78,7 @@ We trained four models (**Ridge**, **Random forest**, **XGB** and an **MLP**) on
 ## Machine learning plus HRRR
 
 <p align="center"><img src="Figures/Figure14.png" alt="Station forecasts relative to HRRR and the gain of the XGB and HRRR mean" width="100%"></p>
-<p align="center"><sub><b>Figure 14.</b> HRRR alone beats station ML, but averaging XGB and HRRR reduces temperature and wind speed error below HRRR at nearly every station and valid time.</sub></p>
+<p align="center"><sub><b>Figure 14.</b> HRRR alone beats station ML, but averaging XGB and HRRR reduces temperature error at all 24 stations and wind-speed error at 23 of 24 stations by the Diebold–Mariano test.</sub></p>
 
 <p align="center"><img src="assets/blend_vs_hrrr.gif" alt="Animated maps: stations beating HRRR rise from 2 to 24 for temperature and from 5 to 24 for wind speed when XGB is blended with HRRR" width="100%"></p>
 <p align="center"><sub>Station by station: XGB alone beats HRRR at 2 of 24 stations for temperature and 5 for wind speed. The XGB + HRRR blend beats HRRR at all 24 for both.</sub></p>
@@ -121,10 +123,14 @@ We trained four models (**Ridge**, **Random forest**, **XGB** and an **MLP**) on
 
 | Dataset | Use | Period |
 |:--|:--|:--|
-| NOAA Integrated Surface Database (ASOS) | Hourly temperature, dew point, wind and pressure at 24 stations | 2003–2022 |
-| NOAA HRRR archive | 3 km, 3 h lead forecasts of 2 m temperature and 10 m wind | 2019–2022 |
-| NOAA NCEI Storm Events Database | Convective, high wind, winter storm and heat reports | 2019–2022 |
+| [NOAA Integrated Surface Database](https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database) (ASOS) | Hourly temperature, dew point, wind and pressure at 24 stations | 2003–2022 |
+| [NOAA HRRR archive on AWS](https://registry.opendata.aws/noaa-hrrr-pds) | 3 km, 3 h lead forecasts of 2 m temperature and 10 m wind | 2019–2022 |
+| [NOAA NCEI Storm Events Database](https://www.ncei.noaa.gov/stormevents) | Convective, high wind, winter storm and heat reports | 2019–2022 |
 | NOAA ETOPO1 and U.S. Census boundaries | Relief and state and county outlines for maps | — |
+
+## Code and data archive
+
+The code that downloads the public input data and reproduces the paper figures and tables, together with the derived verification tables, is deposited in Zenodo: [https://zenodo.org/records/24492005](https://zenodo.org/records/24492005). This repository presents the published figures and animations.
 
 ## Citation
 
@@ -137,8 +143,10 @@ If you use this work, please cite:
   author  = {Mukarram, Mirza Md Tasnim and Rukiya, Quazi Umme and Linderman, Marc and
              Al Kafy, Abdulla and Altuwaijri, Hamad Ahmed and Bahiru, Tekalign Ketema and
              Qoradi, Mofareh D.},
-  journal = {(Under Review)},
-  year    = {2026}
+  journal = {Environmental Sciences Europe},
+  year    = {2026},
+  doi     = {10.1186/s12302-026-01621-3},
+  url     = {https://doi.org/10.1186/s12302-026-01621-3}
 }
 ```
 
