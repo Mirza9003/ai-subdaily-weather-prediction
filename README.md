@@ -45,10 +45,10 @@ We trained four models (**Ridge**, **Random forest**, **gradient-boosted trees (
 
 | | Best model | Error (RMSE) | Better than persistence |
 |:--|:--:|:--:|:--:|
-| 🌡️ **Air temperature** | MLP (XGB 1.43 °C) | **1.41 °C** | **58.5 %** |
-| 💨 **Wind speed** | XGB | **1.28 m/s** | **21.2 %** |
-| 🧭 **Wind direction** | XGB and MLP | **37.7°** | **14.9 %** |
-| 🤝 **XGB + HRRR blend** | 50/50 mean | | **9.0 %** temperature · **9.2 %** wind, vs HRRR alone |
+| **Air temperature** | MLP (XGB 1.43 °C) | **1.41 °C** | **58.5 %** |
+| **Wind speed** | XGB | **1.28 m/s** | **21.2 %** |
+| **Wind direction** | XGB and MLP | **37.7°** | **14.9 %** |
+| **XGB + HRRR blend** | 50/50 mean | | **9.0 %** temperature · **9.2 %** wind, vs HRRR alone |
 
 - All gains over persistence are statistically significant (Diebold–Mariano tests with Holm correction).
 - Models trained on the other 23 stations still work at an unseen station. Temperature error rises by a median of only **5.5 %**.
